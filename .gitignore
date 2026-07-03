@@ -1,0 +1,39 @@
+# --- secrets / env ---
+.envrc
+.env
+.env.*
+*.key
+
+# --- node / nuxt ---
+node_modules/
+.nuxt/
+.output/
+.data/
+dist/
+*.log
+
+# --- python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.python-version
+
+# --- vector store / data artifacts ---
+*.faiss
+*.index
+.chroma/
+chroma_db/
+
+# --- large / test files ---
+data/docs/sample_report.hwp
+test-hwp.mjs
+
+# --- python (미사용) ---
+embed_demo.py
+ingest.py
+
+# --- os / editor ---
+.DS_Store
+.idea/
+.vscode/

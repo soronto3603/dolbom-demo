@@ -1,0 +1,24 @@
+{
+  "name": "rag-faq-demo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "nuxt dev",
+    "build": "nuxt build",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare"
+  },
+  "devDependencies": {
+    "@nuxtjs/tailwindcss": "^6.12.0",
+    "nuxt": "^3.13.0"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.109.1",
+    "@google/genai": "^2.10.0",
+    "@ohah/hwpjs": "^0.1.0-rc.10",
+    "gray-matter": "^4.0.3",
+    "mammoth": "^1.12.0",
+    "openai": "^6.45.0",
+    "unpdf": "^1.6.2"
+  }
+}
