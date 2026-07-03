@@ -1,10 +1,4 @@
-import { readFileSync } from 'node:fs'
+// 빌드 타임에 번들 포함 (Vercel 서버리스에서 파일시스템 읽기 대신 import)
+import index from '~~/data/index.json'
 
-// 기존 첨부 문서 색인(data/index.json) 반환
-export default defineEventHandler(() => {
-  try {
-    return JSON.parse(readFileSync('data/index.json', 'utf-8'))
-  } catch {
-    return []
-  }
-})
+export default defineEventHandler(() => index)
