@@ -39,7 +39,7 @@ async function send() {
   input.value = ''
   loading.value = true
   try {
-    const res = await $fetch<Msg>('/api/chat', {
+    const res = await $fetch<{ answer: string; provider: string; model: string; inTok: number; outTok: number; costUsd: number }>('/api/chat', {
       method: 'POST',
       body: {
         question,
@@ -50,7 +50,14 @@ async function send() {
         faqs: activeFaqs.value.map((f) => ({ question: f.question, answer: f.answer })),
       },
     })
-    messages.value.push({ role: 'assistant', ...res })
+    messages.value.push({
+      role: 'assistant',
+      text: res.answer,
+      provider: res.provider,
+      model: res.model,
+      inTok: res.inTok,
+      outTok: res.outTok,
+    })
     const u = usage.value[res.provider!]
     if (u) {
       u.calls++; u.inTok += res.inTok || 0; u.outTok += res.outTok || 0; u.costUsd += res.costUsd || 0
