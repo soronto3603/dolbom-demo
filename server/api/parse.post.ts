@@ -11,10 +11,13 @@ export default defineEventHandler(async (event) => {
   try {
     const { kind, text } = await parseToText(name, file.data)
     const meta = extractMeta(text, kind)
+    // 데모: 신규로 등록된 문서는 무조건 통과(현행)로 처리
     return {
       filename: name,
       kind,
       ...meta,
+      status: meta.status || '현행',
+      isCurrent: true,
       sizeKB: +(file.data.length / 1024).toFixed(1),
       chars: text.length,
       ms: Date.now() - started,
